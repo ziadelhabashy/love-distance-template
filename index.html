@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Love You to the Moon and Back – Scrolling Space Love Page HTML Template</title>
+<meta name="description" content="I love you to the moon and back, and further: scroll from the clouds past the Moon and planets to Andromeda while a meter counts the kilometres. Free romantic HTML template for long distance love.">
+<meta name="keywords" content="i love you to the moon and back, long distance relationship gift, love distance, space love website, romantic scrolling page, html template, gift for girlfriend">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/love-distance-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I Love You to the Moon and Back – Scrolling Space Love Page HTML Template">
+<meta property="og:description" content="I love you to the moon and back, and further: scroll from the clouds past the Moon and planets to Andromeda while a meter counts the kilometres. Free romantic HTML template for long distance love.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/love-distance-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/love-distance-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I Love You to the Moon and Back – Scrolling Space Love Page HTML Template">
+<meta name="twitter:description" content="I love you to the moon and back, and further: scroll from the clouds past the Moon and planets to Andromeda while a meter counts the kilometres. Free romantic HTML template for long distance love.">
+<meta name="twitter:image" content="https://ziadelhabashy.github.io/love-distance-template/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "I Love You to the Moon and Back \u2013 Scrolling Space Love Page HTML Template", "description": "I love you to the moon and back, and further: scroll from the clouds past the Moon and planets to Andromeda while a meter counts the kilometres. Free romantic HTML template for long distance love.", "url": "https://ziadelhabashy.github.io/love-distance-template/", "image": "https://ziadelhabashy.github.io/love-distance-template/preview.png", "keywords": "i love you to the moon and back, long distance relationship gift, love distance, space love website, romantic scrolling page, html template, gift for girlfriend", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Ziad El-Habashy", "url": "https://github.com/ziadelhabashy"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #F7E9EC;
+    --text-soft: #D9B8C0;
+    --rose: #E79AAA;
+    --gold: #D9B27A;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #3B1826;
+    color: var(--text);
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s linear;
+  }
+
+  /* Stars */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .4s; }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle { 50% { opacity: .25; } }
+
+  /* Distance meter */
+  .meter {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    padding: calc(env(safe-area-inset-top, 0px) + .75rem) 1rem .75rem;
+    text-align: center;
+    background: linear-gradient(to bottom, rgba(10, 4, 8, .65), transparent);
+    opacity: 0;
+    transition: opacity .5s;
+  }
+  .meter.on { opacity: 1; }
+  .meter-label {
+    font-size: .8rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .meter-value {
+    font-size: clamp(1.1rem, 5vw, 1.6rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--gold);
+    word-break: break-all;
+    line-height: 1.3;
+  }
+
+  main { position: relative; z-index: 1; }
+
+  section {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 6rem 1.25rem;
+    text-align: center;
+  }
+  .inner { max-width: 32rem; }
+
+  .icon {
+    font-size: clamp(4rem, 20vw, 6.5rem);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+    display: inline-block;
+    filter: drop-shadow(0 0 24px rgba(255, 220, 200, .25));
+  }
+  .place {
+    font-size: .85rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .km {
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin: .2rem 0 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .line {
+    font-size: clamp(1.4rem, 5.5vw, 1.85rem);
+    line-height: 1.4;
+    font-style: italic;
+  }
+
+  .hero h1 {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 14vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--rose);
+  }
+  .hero p { margin-top: 1rem; color: var(--text-soft); }
+  .line, .intro { white-space: pre-line; }
+  .scroll-cue {
+    margin-top: 2.5rem;
+    font-size: .9rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob { 50% { transform: translateY(8px); } }
+
+  .final h2 {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    font-size: clamp(3rem, 13vw, 5rem);
+    color: var(--rose);
+    line-height: 1.1;
+    margin: .5rem 0 1.25rem;
+  }
+  .final .line { font-style: normal; }
+  .final .closing { margin-top: 2.5rem; font-style: italic; color: var(--text-soft); }
+  .final .signature {
+    font-family: "Pinyon Script", cursive;
+    font-size: 2.6rem;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .heart {
+    display: inline-block;
+    font-size: 3.5rem;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<div class="meter" id="meter" aria-hidden="true">
+  <div class="meter-label">{{METER_LABEL}}</div>
+  <div class="meter-value" id="meterValue">0 km</div>
+</div>
+
+<main>
+  <section class="hero" data-km="0">
+    <div class="inner">
+      <h1>{{RECIPIENT}},</h1>
+      <p class="intro">{{INTRO}}</p>
+      <div class="scroll-cue">Keep scrolling ↓</div>
+    </div>
+  </section>
+
+  <section data-km="12">
+    <div class="inner reveal">
+      <div class="icon">☁️</div>
+      <div class="place">Above the clouds</div>
+      <div class="km">12 km</div>
+      <p class="line">{{LINE_CLOUDS}}</p>
+    </div>
+  </section>
+
+  <section data-km="408">
+    <div class="inner reveal">
+      <div class="icon">🛰️</div>
+      <div class="place">The Space Station</div>
+      <div class="km">408 km</div>
+      <p class="line">{{LINE_SPACE_STATION}}</p>
+    </div>
+  </section>
+
+  <section data-km="384400">
+    <div class="inner reveal">
+      <div class="icon">🌙</div>
+      <div class="place">The Moon</div>
+      <div class="km">384,400 km</div>
+      <p class="line">{{LINE_MOON}}</p>
+    </div>
+  </section>
+
+  <section data-km="149600000">
+    <div class="inner reveal">
+      <div class="icon">☀️</div>
+      <div class="place">The Sun</div>
+      <div class="km">149,600,000 km</div>
+      <p class="line">{{LINE_SUN}}</p>
+    </div>
+  </section>
+
+  <section data-km="225000000">
+    <div class="inner reveal">
+      <div class="icon">🔴</div>
+      <div class="place">Mars</div>
+      <div class="km">225,000,000 km</div>
+      <p class="line">{{LINE_MARS}}</p>
+    </div>
+  </section>
+
+  <section data-km="1430000000">
+    <div class="inner reveal">
+      <div class="icon">🪐</div>
+      <div class="place">Saturn</div>
+      <div class="km">1,430,000,000 km</div>
+      <p class="line">{{LINE_SATURN}}</p>
+    </div>
+  </section>
+
+  <section data-km="5900000000">
+    <div class="inner reveal">
+      <div class="icon">🥶</div>
+      <div class="place">Pluto</div>
+      <div class="km">5,900,000,000 km</div>
+      <p class="line">{{LINE_PLUTO}}</p>
+    </div>
+  </section>
+
+  <section data-km="25000000000">
+    <div class="inner reveal">
+      <div class="icon">🛸</div>
+      <div class="place">Voyager 1</div>
+      <div class="km">25,000,000,000 km</div>
+      <p class="line">{{LINE_VOYAGER}}</p>
+    </div>
+  </section>
+
+  <section data-km="24000000000000000000">
+    <div class="inner reveal">
+      <div class="icon">🌌</div>
+      <div class="place">The Andromeda Galaxy</div>
+      <div class="km">24,000,000,000,000,000,000 km</div>
+      <p class="line">{{LINE_ANDROMEDA}}</p>
+    </div>
+  </section>
+
+  <section class="final" id="final" data-km="Infinity">
+    <div class="inner reveal">
+      <p class="line">{{LINE_FINAL_BEFORE}}</p>
+      <h2>{{FINAL_HEADING}}</h2>
+      <p class="line">{{LINE_FINAL_MESSAGE}}</p>
+      <div class="heart" aria-hidden="true">❤️</div>
+      <p class="closing">{{CLOSING}}</p>
+      <p class="signature">{{SENDER}}</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  // Use \n inside a line to break it onto two lines.
+  const CONFIG = {
+    RECIPIENT: 'Her Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'For {{RECIPIENT}}',
+    METER_LABEL: 'How much I love you',
+    INTRO: '[Opening line]\n[Second line]',
+
+    // One line for each stop on the way out
+    LINE_CLOUDS: '[Line for the clouds]',
+    LINE_SPACE_STATION: '[Line for the Space Station]',
+    LINE_MOON: '[Line for the Moon]',
+    LINE_SUN: '[Line for the Sun]',
+    LINE_MARS: '[Line for Mars]',
+    LINE_SATURN: '[Line for Saturn]',
+    LINE_PLUTO: '[Line for Pluto]',
+    LINE_VOYAGER: '[Line for Voyager 1]',
+    LINE_ANDROMEDA: '[Line for the Andromeda galaxy]',
+
+    // Ending
+    LINE_FINAL_BEFORE: '[Small line before the heading]',
+    FINAL_HEADING: '[Final heading]',
+    LINE_FINAL_MESSAGE: '[Final message]',
+    CLOSING: '[Closing, e.g. Yours, always]',
+
+    NTFY_TOPIC: ''                  // optional: your ntfy topic for phone notifications
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  CONFIG.INITIAL = CONFIG.INITIAL || String(CONFIG.RECIPIENT || '').charAt(0);
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('*').forEach(el => [...el.attributes].forEach(a => {
+      if (a.value.includes('{{')) a.value = tpl(a.value);
+    }));
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+
+  // Stars
+  const starBox = document.getElementById('stars');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('span');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    const size = Math.random() < .15 ? 3 : (Math.random() < .5 ? 2 : 1);
+    s.style.width = s.style.height = size + 'px';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    starBox.appendChild(s);
+  }
+
+  // Reveal sections
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .35 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Notify once when she reaches the end
+  let notified = false;
+  new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !notified) {
+      notified = true;
+      notify('🌌 ' + CONFIG.RECIPIENT + ' scrolled all the way to the end');
+    }
+  }, { threshold: .6 }).observe(document.getElementById('final'));
+
+  // Distance meter + sky color
+  const sections = [...document.querySelectorAll('section')];
+  const meter = document.getElementById('meter');
+  const meterValue = document.getElementById('meterValue');
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const sky = [[59,24,38],[38,18,40],[20,12,32],[8,6,16],[3,2,6]];
+
+  function lerpColor(t) {
+    const p = t * (sky.length - 1);
+    const i = Math.min(Math.floor(p), sky.length - 2);
+    const f = p - i;
+    const c = sky[i].map((v, k) => Math.round(v + (sky[i + 1][k] - v) * f));
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  }
+
+  function update() {
+    const mid = window.scrollY + window.innerHeight / 2;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const t = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+
+    document.body.style.backgroundColor = lerpColor(t);
+    starBox.style.opacity = Math.min(t * 3, 1);
+    meter.classList.toggle('on', window.scrollY > window.innerHeight * .4);
+
+    let i = 0;
+    while (i < sections.length - 1 && sections[i + 1].offsetTop + sections[i + 1].offsetHeight / 2 <= mid) i++;
+
+    const a = sections[i], b = sections[i + 1];
+    const kmA = Number(a.dataset.km);
+    if (kmA === Infinity) { meterValue.textContent = '∞ km, and counting'; return; }
+    if (!b) { meterValue.textContent = fmt(kmA) + ' km'; return; }
+
+    const kmB = Number(b.dataset.km);
+    if (kmB === Infinity) {
+      meterValue.textContent = fmt(kmA) + ' km';
+      return;
+    }
+    const start = a.offsetTop + a.offsetHeight / 2;
+    const end = b.offsetTop + b.offsetHeight / 2;
+    const f = Math.max(0, Math.min(1, (mid - start) / (end - start)));
+    const la = Math.log10(kmA + 1), lb = Math.log10(kmB + 1);
+    meterValue.textContent = fmt(Math.pow(10, la + (lb - la) * f) - 1) + ' km';
+  }
+
+  window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', update);
+  update();
+</script>
+</body>
+</html>
